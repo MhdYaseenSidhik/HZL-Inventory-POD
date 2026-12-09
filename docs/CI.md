@@ -1,7 +1,19 @@
 # Continuous integration
 
-Every pull request, and every push to `main`, runs the same gates a reviewer
-would otherwise run by hand. Any failing step fails the build.
+The workflow below is meant to run on every pull request and every push to
+`main`, doing what a reviewer would otherwise do by hand. Any failing step
+fails the build.
+
+**Status: staged, not active.** The connected GitHub token was refused when
+writing under `.github/workflows/` (it lacks the `workflow` scope), so the file
+is at `docs/ci/ci.yml`. To activate it, a maintainer runs:
+
+```
+git mv docs/ci/ci.yml .github/workflows/ci.yml
+```
+
+and commits that with an account or token that may edit workflows. Until then
+the repository has no CI.
 
 | Step | Command | Why |
 |---|---|---|
@@ -27,5 +39,4 @@ for f in public/data/*.json; do jq empty "$f" || echo "invalid: $f"; done
 ## Not covered
 
 There is no lint step: the repository has no ESLint configuration or `lint`
-script, and adding one is a separate change. The workflow file is
-`.github/workflows/ci.yml`.
+script, and adding one is a separate change.
