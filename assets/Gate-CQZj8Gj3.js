@@ -1,0 +1,1 @@
+import{f as e,p as t,y as n}from"./index-BX448ryP.js";var r=n();function i({state:n,name:i,children:a}){return n.status===`loading`?(0,r.jsx)(t,{label:`Loading ${i}`}):n.status===`error`?(0,r.jsx)(e,{title:`Could not load ${i}`,detail:n.error,onRetry:n.retry}):(0,r.jsx)(r.Fragment,{children:a(n.data)})}export{i as t};
