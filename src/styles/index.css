@@ -1,0 +1,36 @@
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: light; }
+  html[data-theme='dark'] { color-scheme: dark; }
+  body { @apply bg-bg text-ink font-sans text-sm; margin: 0; line-height: var(--leading-body); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { line-height: var(--leading-tight); }
+  .num { font-variant-numeric: tabular-nums; }
+  a { color: var(--accent); text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  button, select, input { font: inherit; color: inherit; }
+}
+
+@layer components {
+  .card { @apply bg-surface border border-line rounded-md shadow-1; }
+  .btn { @apply inline-flex items-center justify-center gap-2 h-ctl px-4 rounded-sm border border-line bg-surface text-ink font-medium cursor-pointer; transition: background var(--motion), border-color var(--motion); }
+  .btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
+  .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+  .field { @apply h-ctl px-3 rounded-sm border border-line bg-surface text-ink; transition: border-color var(--motion); }
+  .field:hover { border-color: var(--border-strong); }
+  .seg { @apply inline-flex rounded-sm border border-line bg-surface2 p-1 gap-1; }
+  .seg button { @apply h-ctlsm px-3 rounded-sm border-0 bg-transparent text-muted font-medium cursor-pointer; transition: background var(--motion), color var(--motion); }
+  .seg button:hover { color: var(--text); }
+  .seg button[aria-pressed='true'], .seg button[aria-selected='true'] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1); }
+  .badge { @apply inline-flex items-center h-5 px-2 rounded-sm text-xs font-medium; }
+  .th { @apply text-xs font-medium text-muted text-left px-3 h-ctlsm; background: var(--surface-2); position: sticky; top: 0; }
+  .td { @apply px-3 py-2 border-t border-line; }
+  .skeleton { background: linear-gradient(90deg, var(--surface-2), var(--border), var(--surface-2)); background-size: 200% 100%; animation: sk 1.4s linear infinite; border-radius: var(--radius-sm); }
+}
+@keyframes sk { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
